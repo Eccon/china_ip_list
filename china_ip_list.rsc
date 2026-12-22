@@ -1,4 +1,4 @@
-#Last Modified: Tue Dec 15 14:51:08 UTC 2026
+#Last Modified: Tue Dec 22 01:55:26 UTC 2026
 /log info "Start updating CN_IP_List!"
 /log info "Start removing old list!"
 /ip firewall address-list remove [/ip firewall address-list find list=CN]
