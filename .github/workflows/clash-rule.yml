@@ -49,14 +49,21 @@ jobs:
         
     - name: Run proxy rules
       run: |
-        curl -s https://raw.githubusercontent.com/Loyalsoldier/clash-rules/release/proxy.txt | sed   -e '/payload/d' -e "s/^  - '//" -e  "s/'//" > proxy.txt
+        curl -s https://raw.githubusercontent.com/Loyalsoldier/clash-rules/release/proxy.txt \
+          | sed -e '/^payload:/d' \
+            -e 's/^[[:space:]]*-[[:space:]]*//' \
+            -e "s/^[\"']//" \
+            -e "s/[\"'][[:space:]]*$//" > proxy.txt
         # Porn List
         curl -s https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/category-porn.list >> proxy.txt
+        echo >> proxy.txt
         # curl -s https://raw.githubusercontent.com/Kr328/V2rayDomains2Clash/generated/category-porn.yaml | sed -e "/#/d" -e "/payload:/d" -e '/^$/d' -e 's/- "//' -e 's/"//' >> proxy.txt
         # Lark Global
         curl -s https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/lark-global.list  >> proxy.txt
+        echo >> proxy.txt
         #tld-!cn
         curl -s https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/tld-!cn.list  >> proxy.txt
+        echo >> proxy.txt
         #cursor
         curl -s https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/cursor.list  >> proxy.txt
         # curl -s https://raw.githubusercontent.com/Kr328/V2rayDomains2Clash/generated/lark.yaml | sed -e "/#/d" -e "/payload:/d" -e '/^$/d' -e 's/- "//' -e 's/"//' >> proxy.txt
